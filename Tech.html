@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechVision - Solusi Teknologi Terdepan</title>
+<style>
+  :root {
+    --primary: #2563EB;
+    --primary-dark: #1D4ED8;
+    --primary-light: #DBEAFE;
+    --dark: #1E3A5F;
+    --gray: #6B7280;
+    --light: #F8FAFC;
+    --white: #FFFFFF;
+    --shadow: 0 4px 24px rgba(37,99,235,0.10);
+    --radius: 12px;
+    --transition: 0.3s ease;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; color:#1a1a2e; background:var(--white); }
+  /* NAV */
+  nav { position:sticky; top:0; z-index:100; background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); box-shadow:0 2px 16px rgba(37,99,235,0.08); padding:0 5%; display:flex; align-items:center; justify-content:space-between; height:68px; }
+  .logo { font-size:1.5rem; font-weight:800; color:var(--primary); letter-spacing:-1px; }
+  .logo span { color:var(--dark); }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a { text-decoration:none; color:var(--dark); font-weight:500; transition:color var(--transition); }
+  .nav-links a:hover { color:var(--primary); }
+  .nav-btn { background:var(--primary); color:#fff; border:none; padding:0.55rem 1.4rem; border-radius:8px; font-weight:600; cursor:pointer; transition:background var(--transition); }
+  .nav-btn:hover { background:var(--primary-dark); }
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+  .hamburger span { width:25px; height:2px; background:var(--dark); border-radius:2px; transition:var(--transition); }
+  /* HERO */
+  .hero { min-height:92vh; display:flex; align-items:center; background:linear-gradient(135deg,#EFF6FF 0%,#DBEAFE 50%,#BFDBFE 100%); padding:6rem 5% 4rem; }
+  .hero-content { max-width:580px; }
+  .hero-badge { display:inline-block; background:var(--primary); color:#fff; font-size:0.78rem; font-weight:600; padding:0.35rem 1rem; border-radius:20px; margin-bottom:1.2rem; letter-spacing:1px; }
+  .hero h1 { font-size:clamp(2.2rem,5vw,3.5rem); font-weight:900; line-height:1.1; color:var(--dark); margin-bottom:1.2rem; }
+  .hero h1 span { color:var(--primary); }
+  .hero p { font-size:1.1rem; color:var(--gray); line-height:1.7; margin-bottom:2rem; }
+  .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+  .btn-primary { background:var(--primary); color:#fff; padding:0.8rem 2rem; border-radius:8px; font-weight:700; text-decoration:none; transition:all var(--transition); box-shadow:0 4px 15px rgba(37,99,235,0.3); }
+  .btn-primary:hover { background:var(--primary-dark); transform:translateY(-2px); }
+  .btn-outline { border:2px solid var(--primary); color:var(--primary); padding:0.8rem 2rem; border-radius:8px; font-weight:700; text-decoration:none; transition:all var(--transition); }
+  .btn-outline:hover { background:var(--primary); color:#fff; }
+  .hero-visual { flex:1; display:flex; justify-content:center; align-items:center; }
+  .hero-card { background:#fff; border-radius:20px; padding:2rem; box-shadow:var(--shadow); max-width:320px; width:100%; }
+  .hero-card-icon { width:56px; height:56px; background:var(--primary-light); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.8rem; margin-bottom:1rem; }
+  .hero-card h3 { color:var(--dark); margin-bottom:0.4rem; }
+  .hero-card p { color:var(--gray); font-size:0.9rem; }
+  .stats { display:flex; gap:1.5rem; margin-top:1.5rem; }
+  .stat { text-align:center; }
+  .stat-num { font-size:1.4rem; font-weight:800; color:var(--primary); }
+  .stat-label { font-size:0.75rem; color:var(--gray); }
+  /* SECTIONS */
+  section { padding:5rem 5%; }
+  .section-title { text-align:center; margin-bottom:3rem; }
+  .section-title h2 { font-size:2rem; font-weight:800; color:var(--dark); margin-bottom:0.5rem; }
+  .section-title p { color:var(--gray); font-size:1rem; }
+  /* SERVICES */
+  .services { background:var(--white); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.5rem; }
+  .card { background:#fff; border-radius:var(--radius); padding:2rem; box-shadow:var(--shadow); border:1px solid #EFF6FF; transition:all var(--transition); }
+  .card:hover { transform:translateY(-6px); box-shadow:0 8px 32px rgba(37,99,235,0.15); border-color:var(--primary-light); }
+  .card-icon { width:52px; height:52px; background:var(--primary-light); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.6rem; margin-bottom:1.2rem; }
+  .card h3 { color:var(--dark); margin-bottom:0.5rem; font-size:1.1rem; }
+  .card p { color:var(--gray); font-size:0.92rem; line-height:1.6; }
+  /* ABOUT */
+  .about { background:linear-gradient(135deg,#EFF6FF,#DBEAFE); }
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+  .about-text h2 { font-size:1.9rem; font-weight:800; color:var(--dark); margin-bottom:1rem; }
+  .about-text p { color:var(--gray); line-height:1.8; margin-bottom:1rem; }
+  .about-visual { background:#fff; border-radius:var(--radius); padding:2.5rem; box-shadow:var(--shadow); }
+  .feature-list { list-style:none; display:flex; flex-direction:column; gap:0.8rem; }
+  .feature-list li { display:flex; align-items:center; gap:0.8rem; color:var(--dark); font-weight:500; }
+  .feature-list li::before { content:"✓"; background:var(--primary); color:#fff; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:700; flex-shrink:0; }
+  /* TESTIMONIALS */
+  .testimonials { background:var(--white); }
+  .testi-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+  .testi-card { background:var(--light); border-radius:var(--radius); padding:1.8rem; border-left:4px solid var(--primary); }
+  .stars { color:#F59E0B; font-size:1.1rem; margin-bottom:0.8rem; }
+  .testi-card p { color:var(--gray); font-style:italic; line-height:1.7; margin-bottom:1rem; }
+  .testi-author { font-weight:700; color:var(--dark); font-size:0.9rem; }
+  /* CTA */
+  .cta { background:linear-gradient(135deg,var(--primary),var(--dark)); text-align:center; color:#fff; padding:5rem 5%; }
+  .cta h2 { font-size:2rem; font-weight:800; margin-bottom:1rem; }
+  .cta p { opacity:0.85; margin-bottom:2rem; font-size:1.05rem; }
+  .btn-white { background:#fff; color:var(--primary); padding:0.85rem 2.2rem; border-radius:8px; font-weight:700; text-decoration:none; transition:all var(--transition); display:inline-block; }
+  .btn-white:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,0.2); }
+  /* FOOTER */
+  footer { background:var(--dark); color:#CBD5E1; padding:3rem 5% 1.5rem; }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:2rem; margin-bottom:2rem; }
+  .footer-brand h3 { color:#fff; font-size:1.3rem; font-weight:800; margin-bottom:0.8rem; }
+  .footer-brand p { font-size:0.9rem; line-height:1.7; }
+  footer h4 { color:#fff; margin-bottom:1rem; font-size:0.95rem; }
+  footer ul { list-style:none; display:flex; flex-direction:column; gap:0.5rem; }
+  footer ul li a { color:#CBD5E1; text-decoration:none; font-size:0.88rem; transition:color var(--transition); }
+  footer ul li a:hover { color:var(--primary-light); }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,0.1); padding-top:1.5rem; text-align:center; font-size:0.85rem; opacity:0.6; }
+  /* RESPONSIVE */
+  @media(max-width:768px) {
+    .nav-links,.nav-btn { display:none; }
+    .hamburger { display:flex; }
+    .hero { flex-direction:column; text-align:center; padding:5rem 5% 3rem; }
+    .hero-btns { justify-content:center; }
+    .hero-visual { margin-top:2rem; }
+    .about-grid { grid-template-columns:1fr; gap:2rem; }
+    .footer-grid { grid-template-columns:1fr 1fr; }
+  }
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  .hero-content { animation:fadeUp 0.7s ease both; }
+  .hero-visual { animation:fadeUp 0.9s ease both; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Tech<span>Vision</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Layanan</a></li>
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#testimonials">Testimoni</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+  <button class="nav-btn">Mulai Sekarang</button>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">🚀 STARTUP TEKNOLOGI TERDEPAN</span>
+    <h1>Solusi Digital untuk <span>Masa Depan</span> Bisnis Anda</h1>
+    <p>TechVision menghadirkan inovasi teknologi terkini — cloud, keamanan siber, dan pengembangan software — untuk membawa bisnis Anda ke level berikutnya.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Mulai Konsultasi Gratis</a>
+      <a href="#services" class="btn-outline">Lihat Layanan</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-icon">💡</div>
+      <h3>Inovasi Tanpa Batas</h3>
+      <p>Teknologi terdepan untuk transformasi digital bisnis Anda</p>
+      <div class="stats">
+        <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Klien</div></div>
+        <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Puas</div></div>
+        <div class="stat"><div class="stat-num">5★</div><div class="stat-label">Rating</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-title">
+    <h2>Layanan Unggulan Kami</h2>
+    <p>Solusi teknologi komprehensif untuk kebutuhan bisnis modern</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">☁️</div>
+      <h3>Cloud Solutions</h3>
+      <p>Infrastruktur cloud scalable dan andal. Migrasi mudah, performa optimal, biaya efisien untuk bisnis skala apapun.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛡️</div>
+      <h3>Cybersecurity</h3>
+      <p>Perlindungan data dan sistem 24/7. Audit keamanan, enkripsi data, dan monitoring ancaman siber secara real-time.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💻</div>
+      <h3>Custom Development</h3>
+      <p>Pengembangan software dan aplikasi sesuai kebutuhan bisnis Anda. Web, mobile, API — semua kami kerjakan.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <h2>Mengapa Memilih TechVision?</h2>
+      <p>Kami bukan sekadar vendor teknologi — kami adalah mitra transformasi digital Anda. Dengan tim berpengalaman dan pendekatan inovatif, kami membantu bisnis Anda tumbuh lebih cepat.</p>
+      <p>Sejak 2018, TechVision telah melayani lebih dari 500 klien di seluruh Indonesia dengan tingkat kepuasan 98%.</p>
+    </div>
+    <div class="about-visual">
+      <ul class="feature-list">
+        <li>Tim berpengalaman 10+ tahun di industri teknologi</li>
+        <li>Support 24/7 — kami selalu siap membantu</li>
+        <li>Teknologi terkini: AI, Cloud, DevOps</li>
+        <li>Harga transparan tanpa biaya tersembunyi</li>
+        <li>Garansi kepuasan klien 100%</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="section-title">
+    <h2>Apa Kata Klien Kami</h2>
+    <p>Lebih dari 500 bisnis telah mempercayakan transformasi digital mereka kepada TechVision</p>
+  </div>
+  <div class="testi-cards">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"TechVision mengubah cara kerja tim kami sepenuhnya. Sistem cloud mereka sangat andal dan tim supportnya luar biasa responsif."</p>
+      <div class="testi-author">— Budi Santoso, CEO StartupKu</div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Keamanan data perusahaan kami meningkat drastis setelah menggunakan layanan cybersecurity TechVision. Sangat direkomendasikan!"</p>
+      <div class="testi-author">— Sari Dewi, CTO MediTech</div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Aplikasi yang mereka kembangkan untuk kami melampaui ekspektasi. Proses development cepat, komunikasi lancar, hasil memuaskan."</p>
+      <div class="testi-author">— Andi Rahman, Founder EduPlus</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <h2>Siap Bertransformasi Digital?</h2>
+  <p>Konsultasi gratis dengan tim ahli kami. Tidak ada komitmen, tidak ada biaya tersembunyi.</p>
+  <a href="mailto:hello@techvision.id" class="btn-white">Hubungi Kami Sekarang →</a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>TechVision</h3>
+      <p>Mitra transformasi digital terpercaya untuk bisnis Indonesia. Inovasi tanpa batas, solusi tanpa kompromi.</p>
+    </div>
+    <div>
+      <h4>Produk</h4>
+      <ul>
+        <li><a href="#">Cloud Platform</a></li>
+        <li><a href="#">Security Suite</a></li>
+        <li><a href="#">Dev Services</a></li>
+        <li><a href="#">Analytics</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Perusahaan</h4>
+      <ul>
+        <li><a href="#">Tentang Kami</a></li>
+        <li><a href="#">Karir</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Press Kit</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Kontak</h4>
+      <ul>
+        <li><a href="#">hello@techvision.id</a></li>
+        <li><a href="#">+62 21 1234 5678</a></li>
+        <li><a href="#">Jakarta, Indonesia</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 TechVision. All rights reserved.</div>
+</footer>
+</body>
+</html>
